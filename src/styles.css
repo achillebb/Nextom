@@ -1,0 +1,214 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  @font-face {
+    font-family: "Poppins";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("https://fonts.gstatic.com/s/poppins/v21/pxiByp8kv8JHgFVrLCz7Z1xlFd2JQEk.woff2") format("woff2");
+  }
+}
+
+/* Google Fonts are loaded via <link> tags in src/routes/__root.tsx */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-wood: var(--wood);
+  --color-wood-dark: var(--wood-dark);
+  --color-beige: var(--beige);
+
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-body: "Montserrat", system-ui, sans-serif;
+
+  --shadow-soft: 0 4px 24px -8px oklch(0.3 0.05 250 / 0.12);
+  --shadow-elevated: 0 20px 48px -16px oklch(0.2 0.08 250 / 0.22);
+  --shadow-glow: 0 8px 32px -8px oklch(0.45 0.12 160 / 0.35);
+
+  --gradient-hero: linear-gradient(135deg, oklch(0.32 0.10 248) 0%, oklch(0.22 0.09 250) 60%, oklch(0.18 0.06 60) 100%);
+  --gradient-primary: linear-gradient(135deg, oklch(0.35 0.12 248), oklch(0.42 0.14 220));
+  --gradient-accent: linear-gradient(135deg, oklch(0.52 0.14 160), oklch(0.46 0.12 158));
+  --gradient-wood: linear-gradient(135deg, oklch(0.62 0.10 60), oklch(0.42 0.10 50));
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Brand: Bleu #0A4D8C as primary, Vert #2E8B57 as accent */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0.05 248);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.05 248);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.05 248);
+
+  /* Primary = Bleu #0A4D8C */
+  --primary: oklch(0.36 0.12 248);
+  --primary-foreground: oklch(0.99 0 0);
+
+  /* Secondary = light grey #F5F5F5 */
+  --secondary: oklch(0.965 0.003 250);
+  --secondary-foreground: oklch(0.22 0.06 248);
+
+  --muted: oklch(0.965 0.003 250);
+  --muted-foreground: oklch(0.45 0.02 250);
+
+  /* Accent = Vert #2E8B57 */
+  --accent: oklch(0.55 0.14 160);
+  --accent-foreground: oklch(0.99 0 0);
+
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.91 0.01 250);
+  --input: oklch(0.91 0.01 250);
+  --ring: oklch(0.36 0.12 248);
+
+  /* Wood tokens */
+  --wood: oklch(0.72 0.08 70);          /* Beige bois D2B48C */
+  --wood-dark: oklch(0.36 0.06 50);     /* Marron 5C4033 */
+  --beige: oklch(0.96 0.015 80);
+}
+
+.dark {
+  --background: oklch(0.16 0.04 250);
+  --foreground: oklch(0.97 0.005 250);
+  --card: oklch(0.22 0.05 250);
+  --card-foreground: oklch(0.97 0.005 250);
+  --popover: oklch(0.22 0.05 250);
+  --popover-foreground: oklch(0.97 0.005 250);
+  --primary: oklch(0.65 0.14 240);
+  --primary-foreground: oklch(0.12 0.04 250);
+  --secondary: oklch(0.28 0.04 250);
+  --secondary-foreground: oklch(0.97 0.005 250);
+  --muted: oklch(0.28 0.04 250);
+  --muted-foreground: oklch(0.72 0.02 250);
+  --accent: oklch(0.62 0.14 160);
+  --accent-foreground: oklch(0.12 0.04 250);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.6 0.12 240);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-body { font-family: var(--font-body); }
+
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  .container-px { padding-inline: clamp(1.25rem, 5vw, 5rem); }
+
+  .bg-hero-gradient { background: var(--gradient-hero); }
+  .bg-primary-gradient { background: var(--gradient-primary); }
+  .bg-accent-gradient { background: var(--gradient-accent); }
+  .bg-wood-gradient { background: var(--gradient-wood); }
+
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-elevated { box-shadow: var(--shadow-elevated); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+
+  /* Eyebrow label */
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  /* Fade-up reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Card lift */
+  .card-lift {
+    transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
+  }
+  .card-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .img-zoom {
+    overflow: hidden;
+  }
+  .img-zoom img {
+    transition: transform 0.8s var(--ease-out-expo);
+  }
+  .img-zoom:hover img {
+    transform: scale(1.06);
+  }
+
+  .underline-grow {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.4s var(--ease-out-expo);
+  }
+  .underline-grow:hover { background-size: 100% 1px; }
+
+  /* Hero CTA button styles applied via Button variant in component */
+}
